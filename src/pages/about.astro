@@ -1,0 +1,187 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { photos } from '../data/photos';
+import { site, telHref } from '../data/site';
+---
+
+<Base
+  title="About the school"
+  description="Golden Destiny Nursery & Primary Schools is a day and boarding school in Nsaggu, Entebbe, Uganda. Its vision, mission, values and the meaning of its motto."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <div>
+        <p class="kicker">About</p>
+        <h1>A school built around a <em>promise</em>.</h1>
+      </div>
+      <p class="page-head__lede">
+        Golden Destiny teaches nursery and primary children, day and boarding.
+        The promise is in the motto, and the work is in the ordinary school day.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div class="prose">
+          <h2>The school</h2>
+          <p>
+            Golden Destiny Nursery &amp; Primary Schools takes children from Baby
+            Class through to P7. It is a day and boarding school, which means
+            families can choose the arrangement that fits their home and work.
+          </p>
+          <p>
+            The nursery and primary sections sit under one school and one
+            standard. A child who starts in Baby Class should not have to change
+            school to finish P7, and the teachers in both sections know what the
+            next class expects.
+          </p>
+          <p>
+            The school's EMIS / centre number is {site.emis}. Parents who need
+            copies of registration details can ask the office.
+          </p>
+        </div>
+        <div class="split__media">
+          <Image
+            src={photos.schoolBuildingDriveway.src}
+            alt={photos.schoolBuildingDriveway.alt}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 940px) 90vw, 45vw"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-head__index">Vision &amp; mission</p>
+        <div>
+          <h2>What the school is for.</h2>
+        </div>
+      </div>
+
+      <div class="vision">
+        <div>
+          <blockquote class="vision__quote">
+            <span>Vision</span>
+            To build an academic institution of God-fearing citizens for a better
+            future nation.
+          </blockquote>
+          <p class="vision__note">
+            <strong style="font-weight:500">Mission.</strong> To develop a
+            well-nurtured person with relevant knowledge and skills to serve beyond
+            self.
+          </p>
+          <p class="vision__note" style="margin-top:1rem;padding-top:0;border:0">
+            <strong style="font-weight:500">Goal.</strong> To provide both quality
+            education and leadership skills to children.
+          </p>
+        </div>
+
+        <div>
+          <p class="kicker">Core values</p>
+          <dl class="definition-list">
+            <div>
+              <dt>God-fearing citizens</dt>
+              <dd>Children are taught to consider other people and to know the difference between right and wrong.</dd>
+            </div>
+            <div>
+              <dt>Self-discipline and respect</dt>
+              <dd>Order, punctuality and courtesy are expected of every learner, and modelled by staff.</dd>
+            </div>
+            <div>
+              <dt>Hard work and excellence</dt>
+              <dd>Effort is praised as much as results. Children are shown how to improve, not only told to try harder.</dd>
+            </div>
+            <div>
+              <dt>Servanthood and team spirit</dt>
+              <dd>Learners are given responsibilities in class and on the field, and are expected to carry them.</dd>
+            </div>
+            <div>
+              <dt>Integrity and accountability</dt>
+              <dd>Work is marked honestly, promises are kept, and mistakes are owned.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule">
+    <div class="wrap">
+      <div class="split split--reverse">
+        <div class="split__media">
+          <Image
+            src={photos.nurseryPair2.src}
+            alt={photos.nurseryPair2.alt}
+            widths={[480, 720]}
+            sizes="(max-width: 940px) 90vw, 40vw"
+          />
+        </div>
+        <div class="prose">
+          <h2>What "we shall reach the shore" means</h2>
+          <p>
+            Every school promises success. This motto names the destination
+            instead: a young person who can stand on their own, work with others,
+            and be trusted with responsibility.
+          </p>
+          <p>
+            A shore is reached in stages, not in one leap. That is the useful part
+            of the image for a school. The work is daily, the progress is gradual,
+            and the people doing it are the teachers and the family.
+          </p>
+          <p>
+            If you are considering the school, the best next step is to see it on
+            an ordinary school day rather than at an open day.
+          </p>
+          <div class="actions">
+            <a class="btn btn--solid" href="/contact#visit">Arrange a visit <span class="arrow">→</span></a>
+            <a class="btn btn--ghost" href={telHref(site.phones[0])}>Call {site.phones[0]}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-head__index">The details</p>
+        <div>
+          <h2>At a glance.</h2>
+        </div>
+      </div>
+
+      <dl class="detail-list">
+        <div>
+          <dt>School name</dt>
+          <dd>{site.name}</dd>
+        </div>
+        <div>
+          <dt>School type</dt>
+          <dd>Day and boarding</dd>
+        </div>
+        <div>
+          <dt>Sections</dt>
+          <dd>Nursery (Baby Class to Top Class) and Primary (P1 to P7)</dd>
+        </div>
+        <div>
+          <dt>EMIS / Centre No.</dt>
+          <dd>{site.emis}</dd>
+        </div>
+        <div>
+          <dt>Postal address</dt>
+          <dd>{site.poBox}, {site.country}</dd>
+        </div>
+        <div>
+          <dt>Telephone</dt>
+          <dd>{site.phones.join(' · ')}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</Base>

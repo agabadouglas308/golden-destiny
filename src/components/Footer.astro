@@ -1,0 +1,61 @@
+---
+import { site, telHref, waHref, mapsUrl } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <div class="footer-brand">
+        <div>
+          <div class="name">Golden Destiny<br />Nursery &amp; Primary Schools</div>
+          <p class="footer-motto">We shall reach the shore</p>
+        </div>
+      </div>
+      <p>A day and boarding school for nursery and primary learners.</p>
+      <p class="small" style="color: rgba(247,242,230,.5)">
+        EMIS / Centre No. {site.emis}
+      </p>
+    </div>
+
+    <div>
+      <h2>Explore</h2>
+      <ul class="footer-links">
+        <li><a href="/about">About the school</a></li>
+        <li><a href="/admissions">Admissions</a></li>
+        <li><a href="/nursery">Nursery section</a></li>
+        <li><a href="/primary">Primary section</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>More</h2>
+      <ul class="footer-links">
+        <li><a href="/news">News &amp; events</a></li>
+        <li><a href="/gallery">Gallery</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/contact#visit">Book a visit</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>The office</h2>
+      <div class="footer-contact">
+        <a href={telHref(site.phones[0])}>{site.phones[0]}</a>
+        <a href={telHref(site.phones[1])}>{site.phones[1]}</a>
+        <a href={telHref(site.phones[2])}>{site.phones[2]}</a>
+        <a href={telHref(site.phones[3])}>{site.phones[3]}</a>
+        <a href={mapsUrl} target="_blank" rel="noopener">{site.location.label}</a>
+        <a href={waHref()}>WhatsApp the school</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="wrap">
+      <span>© {year} {site.name}. All rights reserved.</span>
+      <span>Day &amp; boarding · Nursery to P7 · {site.poBox}</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, telHref, waHref } from '../data/site';
+---
+
+<Base
+  title="Admissions"
+  description="Admissions at Golden Destiny Nursery & Primary Schools. Nursery and primary places, day and boarding. Call the school office to arrange a visit."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Admissions</p>
+        <h1>Join the <em>school</em>.</h1>
+      </div>
+      <p class="page-head__lede">
+        Nursery and primary places are open for day and boarding learners.
+        Start with a call, then come and see the school on a normal day.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-head__index">01 — How it works</p>
+        <div>
+          <h2>Four steps, no forms in a queue.</h2>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <h3>Call the office</h3>
+          <p>
+            Tell us the class you are asking about and whether you need day or
+            boarding. The office will answer questions and agree a time to visit.
+          </p>
+        </li>
+        <li>
+          <h3>Visit the school</h3>
+          <p>
+            Come on a school day. You will see the classrooms, meet a class
+            teacher and be able to ask about the things that matter to you.
+          </p>
+        </li>
+        <li>
+          <h3>Complete the admission form</h3>
+          <p>
+            The form is available at the office. The office will also confirm the
+            documents required for your child's class.
+          </p>
+        </li>
+        <li>
+          <h3>Confirm the place</h3>
+          <p>
+            Once the form is returned, the office confirms placement, the start
+            date and what your child will need on the first day.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--rule">
+    <div class="wrap">
+      <div class="split">
+        <div class="prose">
+          <h2>Nursery places</h2>
+          <p>
+            Baby Class, Middle Class and Top Class. Children joining nursery do
+            not need to have been in a school before. What matters is that they
+            are ready to spend the day with other children and to be looked after
+            by a teacher.
+          </p>
+          <p>
+            If you are unsure which class is right, describe your child's age and
+            the office will advise. Placement is agreed with the school rather
+            than guessed from a birth date alone.
+          </p>
+
+          <h2>Primary places</h2>
+          <p>
+            P1 to P7. Children joining from another school are placed according to
+            the last class completed and a short conversation with the class
+            teacher. Reports from the previous school are helpful, and the office
+            will tell you what else is needed.
+          </p>
+
+          <h2>Boarding</h2>
+          <p>
+            The school takes boarding learners. Boarding is not right for every
+            child, so the office will discuss it honestly, including what the
+            first weeks look like and how parents keep in touch.
+          </p>
+        </div>
+
+        <div>
+          <div class="note-box">
+            <strong>Fees and term dates</strong>
+            <p>
+              The fee structure and term dates are issued by the school office.
+              They are not published here, because they change and a website is a
+              poor place to keep a price list current.
+            </p>
+            <p style="margin-top:1rem">
+              Call <a href={telHref(site.phones[0])}>{site.phones[0]}</a> and ask
+              for the current structure.
+            </p>
+          </div>
+
+          <div class="note-box" style="margin-top:1rem">
+            <strong>Arrange a visit</strong>
+            <p>
+              Visits are welcome during the school day. Call first so that a
+              member of staff is free to walk you round.
+            </p>
+            <div class="actions" style="margin-top:1.2rem">
+              <a class="btn btn--solid" href={telHref(site.phones[0])}>Call the office</a>
+              <a class="btn btn--ghost" href={waHref()}>WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Places available</p>
+        <h2>Ask about a place <em>today</em>.</h2>
+        <p>
+          The office can tell you what is available in each class, and what the
+          next step is for your child.
+        </p>
+      </div>
+      <div class="band__aside">
+        <p class="kicker" style="margin-bottom:.6rem">School office</p>
+        <a class="band__phone" href={telHref(site.phones[0])}>{site.phones[0]}</a>
+        <a class="btn btn--cream" href={waHref()}>Message on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,85 @@
+---
+import { site, nav, telHref } from '../data/site';
+import crest from '../assets/crest-official.png';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
+---
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="topbar__motto">We shall reach the shore</span>
+    <ul class="topbar__phones">
+      {site.phones.slice(0, 2).map((phone) => (
+        <li><a href={telHref(phone)}>{phone}</a></li>
+      ))}
+      <li><a href="/contact">All contacts</a></li>
+    </ul>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img class="brand__crest" src={crest.src} width="52" height="57" alt="" aria-hidden="true" />
+      <span>
+        <span class="brand__name">Golden Destiny</span>
+        <span class="brand__sub">Nursery &amp; Primary Schools</span>
+      </span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-label="Menu"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+    >
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="nav-toggle__label">Menu</span>
+    </button>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="btn btn--ghost" href="/contact#visit">Book a visit <span class="arrow">→</span></a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const label = toggle?.querySelector('.nav-toggle__label');
+  const body = document.body;
+
+  const setOpen = (open: boolean) => {
+    body.dataset.nav = open ? 'open' : 'closed';
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    if (label) label.textContent = open ? 'Close' : 'Menu';
+    if (open) {
+      document.querySelector<HTMLAnchorElement>('#primary-nav a')?.focus();
+    }
+  };
+
+  toggle?.addEventListener('click', () => setOpen(body.dataset.nav !== 'open'));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && body.dataset.nav === 'open') {
+      setOpen(false);
+      toggle?.focus();
+    }
+  });
+
+  window.matchMedia('(min-width: 941px)').addEventListener('change', (event) => {
+    if (event.matches) setOpen(false);
+  });
+</script>

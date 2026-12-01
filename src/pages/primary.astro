@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Plate from '../components/Plate.astro';
+import { photos } from '../data/photos';
+import { site, telHref } from '../data/site';
+---
+
+<Base
+  title="Primary section"
+  description="Primary P1 to P7 at Golden Destiny Nursery & Primary Schools. The Ugandan curriculum, termly reports, and UNEB centre 539568."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Primary section</p>
+        <h1>P1 to <em>P7</em>.</h1>
+      </div>
+      <p class="page-head__lede">
+        Seven years of the Ugandan curriculum, and the habits of work that
+        outlast the exam.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split split--reverse">
+        <div class="split__media">
+          <Image
+            src={photos.primaryGroup.src}
+            alt={photos.primaryGroup.alt}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 940px) 90vw, 45vw"
+            loading="eager"
+          />
+        </div>
+        <div class="prose">
+          <h2>The primary years</h2>
+          <p>
+            Primary follows the Ugandan curriculum from P1 to P7. Reading,
+            mathematics and science carry the most weight, because a child who
+            cannot read cannot learn the rest.
+          </p>
+          <p>
+            Lessons are taught by class teachers who know the children in front of
+            them. Where a learner is behind, the aim is to find the gap and close
+            it, not to move on and hope it resolves itself.
+          </p>
+          <p>
+            Co-curricular activity is part of the week, not an extra. Games, music
+            and drama give children a different way to succeed, and a different
+            way to be seen by their teachers.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-head__index">The curriculum</p>
+        <div>
+          <h2>What is taught.</h2>
+        </div>
+      </div>
+
+      <div class="split">
+        <div>
+          <dl class="definition-list">
+            <div>
+              <dt>English</dt>
+              <dd>Reading, writing, grammar and spoken English.</dd>
+            </div>
+            <div>
+              <dt>Mathematics</dt>
+              <dd>Number, measurement, shape and problem solving.</dd>
+            </div>
+            <div>
+              <dt>Science</dt>
+              <dd>Health, the body, plants and animals, and the world around the school.</dd>
+            </div>
+            <div>
+              <dt>Social Studies</dt>
+              <dd>Uganda, its people, its geography and its place in the region.</dd>
+            </div>
+            <div>
+              <dt>Religious Education</dt>
+              <dd>Taught in line with the school's values.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="prose">
+          <h2>Reports and assessment</h2>
+          <p>
+            Learners are assessed through class work, exercises and end-of-term
+            examinations. Reports go home each term, and parents are welcome to
+            speak with the class teacher about what the report means.
+          </p>
+
+          <h2>P7 and UNEB</h2>
+          <p>
+            The school's UNEB centre number is {site.emis}. P7 candidates are
+            registered through the school for the Primary Leaving Examination, and
+            the office will explain the registration process to parents in P7.
+          </p>
+          <p>
+            The last year of primary is not only exam preparation. It is also the
+            year children are expected to take responsibility for younger learners,
+            and to leave the school able to work without being watched.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule">
+    <div class="wrap">
+      <div class="photo-pair">
+        <Plate
+          photo={photos.boySmiling}
+          aspect="wide"
+          sizes="(max-width: 720px) 90vw, 42vw"
+        />
+        <Plate
+          photo={photos.cheering2}
+          aspect="wide"
+          sizes="(max-width: 720px) 90vw, 42vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Primary admissions</p>
+        <h2>A place in the <em>right class</em>.</h2>
+        <p>
+          Joining from another school? Bring the last report, and the office will
+          advise on placement.
+        </p>
+      </div>
+      <div class="band__aside">
+        <p class="kicker" style="margin-bottom:.6rem">School office</p>
+        <a class="band__phone" href={telHref(site.phones[0])}>{site.phones[0]}</a>
+        <a class="btn btn--cream" href="/admissions">Admissions <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

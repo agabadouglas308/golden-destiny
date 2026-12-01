@@ -1,0 +1,137 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Plate from '../components/Plate.astro';
+import { photos } from '../data/photos';
+import { site, telHref } from '../data/site';
+---
+
+<Base
+  title="Nursery section"
+  description="Baby Class, Middle Class and Top Class at Golden Destiny Nursery. A first school day built around language, number work, play and routine."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Nursery section</p>
+        <h1>Where it <em>starts</em>.</h1>
+      </div>
+      <p class="page-head__lede">
+        Baby Class, Middle Class and Top Class. Three years to get the habits
+        right before primary begins.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div class="split__media">
+          <Image
+            src={photos.nurseryGroup.src}
+            alt={photos.nurseryGroup.alt}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 940px) 90vw, 45vw"
+            loading="eager"
+          />
+        </div>
+        <div class="prose">
+          <h2>A good first school day</h2>
+          <p>
+            For a three-year-old, the first achievement is not reading. It is
+            staying for the whole day, joining the group, and asking an adult for
+            what they need.
+          </p>
+          <p>
+            The nursery day is therefore structured but not rushed. Children
+            spend time on language and number work, on play and movement, and on
+            the small routines that make a classroom work: hanging up a bag,
+            taking turns, tidying up, listening when someone else is speaking.
+          </p>
+          <p>
+            Teachers in the nursery know that children arrive at different points.
+            Some are already counting; some have never been left with anyone
+            outside the family. Both are expected.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="section-head__index">The classes</p>
+        <div>
+          <h2>Three years, three jobs.</h2>
+          <p class="section-head__lede">
+            Ages are a guide. The office will advise on placement, because the
+            right class is about readiness as much as birth date.
+          </p>
+        </div>
+      </div>
+
+      <dl class="definition-list">
+        <div>
+          <dt>Baby Class · 3–4</dt>
+          <dd>
+            Settling in. Songs, stories, colours and shapes, counting aloud, and
+            learning to be part of a group. The priority is a child who is happy
+            to come to school.
+          </dd>
+        </div>
+        <div>
+          <dt>Middle Class · 4–5</dt>
+          <dd>
+            Letters and sounds, numbers and simple counting, drawing and pencil
+            control. More of the day is spent seated and working, with play still
+            doing much of the teaching.
+          </dd>
+        </div>
+        <div>
+          <dt>Top Class · 5–6</dt>
+          <dd>
+            Reading readiness, early writing and number work, and the confidence
+            to speak in front of the class. Top Class is the bridge into P1, and
+            is treated that way.
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--rule">
+    <div class="wrap">
+      <div class="photo-pair">
+        <Plate
+          photo={photos.nurseryPair1}
+          aspect="tall"
+          sizes="(max-width: 720px) 90vw, 42vw"
+        />
+        <Plate
+          photo={photos.nurseryCourtyard}
+          aspect="tall"
+          sizes="(max-width: 720px) 90vw, 42vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Nursery admissions</p>
+        <h2>Come and meet the <em>teachers</em>.</h2>
+        <p>
+          Call the office to ask about a nursery place, or to arrange a visit
+          with your child.
+        </p>
+      </div>
+      <div class="band__aside">
+        <p class="kicker" style="margin-bottom:.6rem">School office</p>
+        <a class="band__phone" href={telHref(site.phones[0])}>{site.phones[0]}</a>
+        <a class="btn btn--cream" href="/admissions">Admissions <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,86 @@
+---
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, mapsUrl } from '../data/site';
+import ogImage from '../assets/photos/learners-cheering-1.jpg';
+import crest from '../assets/crest-official.png';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Adds the page title only, without the school name. Used by the home page. */
+  bareTitle?: boolean;
+}
+
+const { title, description, bareTitle = false } = Astro.props;
+const fullTitle = bareTitle ? title : `${title} · ${site.shortName}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const school = {
+  '@context': 'https://schema.org',
+  '@type': 'School',
+  name: site.name,
+  alternateName: site.shortName,
+  logo: new URL(crest.src, Astro.site).href,
+  image: new URL(ogImage.src, Astro.site).href,
+  url: canonical,
+  slogan: site.motto,
+  description,
+  telephone: site.phones.map((phone) => `+256${phone.replace(/\D/g, '').replace(/^0/, '')}`),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.location.town,
+    addressRegion: 'Central Region',
+    addressCountry: 'UG',
+    postOfficeBoxNumber: '12000',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: site.location.lat,
+    longitude: site.location.lng,
+  },
+  hasMap: mapsUrl,
+  identifier: {
+    '@type': 'PropertyValue',
+    propertyID: 'EMIS / Centre Number',
+    value: site.emis,
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#6e1020" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage.src, Astro.site).href} />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <link rel="preload" href="/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/public-sans-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script type="application/ld+json" set:html={JSON.stringify(school)} />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import type { Photo } from '../data/photos';
+
+interface Props {
+  photo: Photo;
+  aspect?: 'tall' | 'wide' | 'square' | 'hero';
+  sizes?: string;
+  class?: string;
+  eager?: boolean;
+}
+
+const { photo, aspect = 'wide', sizes = '(max-width: 720px) 100vw, 45vw', class: className = '', eager = false } = Astro.props;
+---
+
+<figure class:list={['plate', `plate--${aspect}`, className]}>
+  <Image
+    src={photo.src}
+    alt={photo.alt}
+    widths={[400, 640, 900, 1200]}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+  <figcaption>{photo.caption}</figcaption>
+</figure>

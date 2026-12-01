@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { events, dateParts, formatDate } from '../data/events';
+import { photos } from '../data/photos';
+import { site, telHref } from '../data/site';
+---
+
+<Base
+  title="News & events"
+  description="News, events and photographs from Golden Destiny Nursery & Primary Schools, plus term dates and how to contact the school office."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <div>
+        <p class="kicker">News &amp; events</p>
+        <h1>From the <em>compound</em>.</h1>
+      </div>
+      <p class="page-head__lede">
+        What has been happening at school, and what parents need to know next.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      {events.map((event) => {
+        const d = dateParts(event.date);
+        return (
+          <article class="news-grid" style="margin-bottom: clamp(3rem, 6vw, 5rem)">
+            <div>
+              <div class="news-card" style="border-top-color: var(--gold)">
+                <div class="news-card__date">
+                  <span class="day">{d.day}</span>
+                  <span class="month">{d.month}</span>
+                  <span class="month" style="color: var(--ink-55)">{d.year}</span>
+                </div>
+                <div>
+                  <h2 style="margin-bottom:.75rem">{event.title}</h2>
+                  <p>{event.summary}</p>
+                  <p>{event.body}</p>
+                </div>
+              </div>
+            </div>
+
+            {event.photo && (
+              <figure class="plate plate--wide" style="margin:0">
+                <Image
+                  src={event.photo.src}
+                  alt={event.photo.alt}
+                  widths={[480, 720, 960]}
+                  sizes="(max-width: 940px) 90vw, 42vw"
+                />
+                <figcaption>{formatDate(event.date)} · {event.photo.caption}</figcaption>
+              </figure>
+            )}
+          </article>
+        );
+      })}
+
+      {events.length === 0 && (
+        <p class="lede">There is no news to show yet. Please check back soon.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--rule">
+    <div class="wrap">
+      <div class="split">
+        <div class="prose">
+          <h2>Term dates</h2>
+          <p>
+            Term dates are set by the school and confirmed to parents at the end
+            of each term. They are not published on this page, because a date that
+            has been changed on a noticeboard should not still be live on a
+            website.
+          </p>
+          <p>
+            To confirm opening and closing dates, call the office on{' '}
+            <a href={telHref(site.phones[0])}>{site.phones[0]}</a>.
+          </p>
+
+          <h2>Photographs from events</h2>
+          <p>
+            Photographs taken at school events are added to the{' '}
+            <a href="/gallery">gallery</a>. If you would prefer your child not to
+            appear on this website, tell the office and the photograph will be
+            removed.
+          </p>
+        </div>
+
+        <div class="split__media">
+          <Image
+            src={photos.assemblyQueue.src}
+            alt={photos.assemblyQueue.alt}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 940px) 90vw, 45vw"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,170 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { photos } from '../data/photos';
+import { site, telHref, waHref, mapsUrl, directionsUrl, mapEmbedUrl } from '../data/site';
+---
+
+<Base
+  title="Contact"
+  description="Contact Golden Destiny Nursery & Primary Schools in Nsaggu, Entebbe. Telephone numbers, WhatsApp, postal address, map and directions, and how to arrange a visit."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Contact</p>
+        <h1>Talk to the <em>office</em>.</h1>
+      </div>
+      <p class="page-head__lede">
+        A telephone call is the quickest way to reach the school. WhatsApp works
+        too, and both go to the same office.
+      </p>
+    </div>
+  </header>
+
+  <section class="section section--contact-details">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <p class="kicker kicker--ink">Telephone</p>
+          <ul class="phone-list">
+            {site.phones.map((phone) => (
+              <li>
+                <a href={telHref(phone)}>
+                  <span>{phone}</span>
+                  <span class="phone-action">Call</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <p class="small" style="margin-top:1.2rem">
+            If one line is busy, try another. For admissions enquiries, ask for
+            the school office.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn--solid" href={waHref()}>Message on WhatsApp <span class="arrow">→</span></a>
+          </div>
+        </div>
+
+        <div>
+          <p class="kicker kicker--ink">The school</p>
+          <dl class="detail-list">
+            <div>
+              <dt>Postal address</dt>
+              <dd>{site.poBox}<br />{site.country}</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>{site.location.label}</dd>
+            </div>
+            <div>
+              <dt>EMIS / Centre No.</dt>
+              <dd>{site.emis}</dd>
+            </div>
+            <div>
+              <dt>School type</dt>
+              <dd>Day and boarding</dd>
+            </div>
+            <div>
+              <dt>Sections</dt>
+              <dd>Nursery (Baby Class to Top Class)<br />Primary (P1 to P7)</dd>
+            </div>
+            <div>
+              <dt>Office</dt>
+              <dd>Call during the school day.</dd>
+            </div>
+          </dl>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule section--map" id="location">
+    <div class="wrap">
+      <div class="map-panel">
+        <div class="map-panel__copy">
+          <p class="kicker kicker--ink">Where we are</p>
+          <h2>Nsaggu, <em>Entebbe</em>.</h2>
+          <p>
+            The school is north of Entebbe town, at Nsaggu. The pin is the gate;
+            if it is your first visit, ring the office before you set off and
+            someone will guide you the last stretch.
+          </p>
+
+          <div class="map-panel__address">
+            <strong>{site.shortName}</strong>
+            <span>{site.poBox}, {site.country}</span>
+          </div>
+
+          <div class="actions">
+            <a class="btn btn--solid" href={directionsUrl} target="_blank" rel="noopener">
+              Get directions <span class="arrow">→</span>
+            </a>
+            <a class="btn btn--ghost" href={mapsUrl} target="_blank" rel="noopener">
+              Open in Google Maps
+            </a>
+          </div>
+        </div>
+
+        <figure class="map-frame">
+          <iframe
+            src={mapEmbedUrl}
+            title={`Map showing ${site.name} at ${site.location.label}`}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+          <figcaption>
+            <span>{site.location.label}</span>
+            <span>{site.location.lat.toFixed(5)}, {site.location.lng.toFixed(5)}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" id="visit">
+    <div class="wrap">
+      <div class="split">
+        <div class="prose">
+          <h2>Arrange a visit</h2>
+          <p>
+            The best way to judge a school is to walk through it on a normal day.
+            Visits are welcome while lessons are running, so you see the school as
+            it actually is.
+          </p>
+          <ol class="steps" style="grid-template-columns:1fr; gap:1.5rem; margin-top:2rem">
+            <li>
+              <h3>Call ahead</h3>
+              <p>Ring the office and agree a day and time. Mornings are usually best.</p>
+            </li>
+            <li>
+              <h3>Come to the office</h3>
+              <p>Ask for the school office on arrival. You will be walked round by a member of staff.</p>
+            </li>
+            <li>
+              <h3>Ask the awkward questions</h3>
+              <p>Class sizes, discipline, boarding, fees, the things your child finds difficult. All of it is fair to ask.</p>
+            </li>
+          </ol>
+          <div class="actions">
+            <a class="btn btn--solid" href={telHref(site.phones[0])}>Call {site.phones[0]}</a>
+            <a class="btn btn--ghost" href={waHref('Hello Golden Destiny, I would like to arrange a visit to the school.')}>WhatsApp the office</a>
+          </div>
+        </div>
+
+        <div class="split__media">
+          <Image
+            src={photos.girlsByVan.src}
+            alt={photos.girlsByVan.alt}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 940px) 90vw, 45vw"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
